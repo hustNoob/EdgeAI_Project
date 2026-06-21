@@ -1,0 +1,134 @@
+{
+    "flops": {
+        "flops": 584281776,
+        "flops_g": 0.584281776,
+        "flops_m": 584.281776,
+        "params_from_thop": 4667642,
+        "max_length": 128,
+        "model_size_mb": 54.744239807128906
+    },
+    "cpu_inference": {
+        "single_sample": {
+            "mean_ms": 8.649616000000009,
+            "std_ms": 1.0036842444431355,
+            "p50_ms": 8.50330000000099,
+            "p95_ms": 9.29259499999997,
+            "p99_ms": 12.466556999998872,
+            "min_ms": 7.217300000000648,
+            "max_ms": 14.412199999998876
+        },
+        "batch32": {
+            "mean_ms": 174.62248,
+            "per_sample_ms": 5.4569525,
+            "throughput_sps": 183.25246554739115
+        },
+        "num_runs": 50,
+        "cpu_info": {
+            "physical_cores": 8,
+            "logical_cores": 16,
+            "cpu_freq_mhz": 3201.0
+        }
+    },
+    "gpu_inference": {
+        "mean_ms": 7.105186999999802,
+        "batch32_per_sample_ms": 1.0359372812500056
+    },
+    "memory": {
+        "tracemalloc_current_mb": 0.018680572509765625,
+        "tracemalloc_peak_mb": 0.028120040893554688,
+        "process_rss_mb": 956.15234375,
+        "process_vms_mb": 2389.65625,
+        "gpu_memory_mb": 66.29345703125,
+        "system_total_ram_mb": 14188.05859375,
+        "system_available_ram_mb": 2771.1953125
+    },
+    "edge_device_comparison": [
+        {
+            "device": "Raspberry Pi 4B",
+            "ram_mb": 4096,
+            "gpu": "无",
+            "cpu_gflops": 13.5,
+            "typical_use": "物联网网关、智能家居",
+            "model_fits": true,
+            "ram_usage_pct": 1.336529292166233,
+            "estimated_latency_ms": 144.2671051851852
+        },
+        {
+            "device": "NVIDIA Jetson Nano",
+            "ram_mb": 4096,
+            "gpu": "128-core Maxwell",
+            "cpu_gflops": 21.2,
+            "typical_use": "边缘AI推理、机器人",
+            "model_fits": true,
+            "ram_usage_pct": 1.336529292166233,
+            "estimated_latency_ms": 91.86820377358491
+        },
+        {
+            "device": "中端智能手机",
+            "ram_mb": 6144,
+            "gpu": "Adreno 620",
+            "cpu_gflops": 30.0,
+            "typical_use": "手机端AI应用",
+            "model_fits": true,
+            "ram_usage_pct": 0.8910195281108221,
+            "estimated_latency_ms": 64.92019733333333
+        },
+        {
+            "device": "高端智能手机",
+            "ram_mb": 12288,
+            "gpu": "Adreno 740",
+            "cpu_gflops": 60.0,
+            "typical_use": "手机端复杂AI",
+            "model_fits": true,
+            "ram_usage_pct": 0.44550976405541104,
+            "estimated_latency_ms": 32.46009866666667
+        }
+    ],
+    "sequence_length_impact": [
+        {
+            "seq_length": 32,
+            "gpu_latency_ms": 7.385483333333198,
+            "gpu_latency_std": 2.505167697391937,
+            "cpu_latency_ms": 4.467146666666366,
+            "cpu_latency_std": 0.3945503497515243,
+            "gpu_memory_mb": 64.9248046875,
+            "flops_m": 152.086896
+        },
+        {
+            "seq_length": 64,
+            "gpu_latency_ms": 5.90281000000014,
+            "gpu_latency_std": 0.635510273901004,
+            "cpu_latency_ms": 5.421146666666961,
+            "cpu_latency_std": 0.4402131542283164,
+            "gpu_memory_mb": 65.2236328125,
+            "flops_m": 309.284976
+        },
+        {
+            "seq_length": 128,
+            "gpu_latency_ms": 5.755763333333046,
+            "gpu_latency_std": 0.9370424887143165,
+            "cpu_latency_ms": 8.035879999999906,
+            "cpu_latency_std": 0.7659756729823756,
+            "gpu_memory_mb": 66.23046875,
+            "flops_m": 639.01656
+        },
+        {
+            "seq_length": 256,
+            "gpu_latency_ms": 5.963890000000305,
+            "gpu_latency_std": 0.41582535705127055,
+            "cpu_latency_ms": 13.657293333333579,
+            "cpu_latency_std": 1.481018639750541,
+            "gpu_memory_mb": 72.46044921875,
+            "flops_m": 1359.821424
+        },
+        {
+            "seq_length": 512,
+            "gpu_latency_ms": 6.973233333333084,
+            "gpu_latency_std": 0.7191643935073941,
+            "cpu_latency_ms": 27.212269999998988,
+            "cpu_latency_std": 1.5808927037490985,
+            "gpu_memory_mb": 95.29541015625,
+            "flops_m": 3046.797936
+        }
+    ]
+}

@@ -1,0 +1,63 @@
+{
+    "model_profile": {
+        "total_params": 14350874,
+        "total_params_m": 14.350874,
+        "model_size_mb": 54.744239807128906,
+        "gpu_memory_mb": 65.806640625,
+        "inference_latency_ms": {
+            "mean": 7.105186999999802,
+            "std": 1.582584739699904,
+            "p50": 6.570500000000479,
+            "p95": 10.920935000001286,
+            "p99": 12.150515999998715,
+            "min": 5.502799999998587,
+            "max": 13.19159999999897
+        },
+        "batch32_latency_ms": {
+            "mean": 33.14999300000018,
+            "std": 0.784717969496755,
+            "per_sample": 1.0359372812500056
+        }
+    },
+    "data_scarcity": [
+        {
+            "data_size": 50,
+            "test_accuracy": 50.91743119266055,
+            "best_val_accuracy": 55.25
+        },
+        {
+            "data_size": 100,
+            "test_accuracy": 79.24311926605505,
+            "best_val_accuracy": 85.0
+        },
+        {
+            "data_size": 200,
+            "test_accuracy": 83.25688073394495,
+            "best_val_accuracy": 84.0
+        },
+        {
+            "data_size": 500,
+            "test_accuracy": 81.30733944954129,
+            "best_val_accuracy": 87.0
+        },
+        {
+            "data_size": 1000,
+            "test_accuracy": 82.56880733944953,
+            "best_val_accuracy": 87.75
+        },
+        {
+            "data_size": 2000,
+            "test_accuracy": 84.28899082568807,
+            "best_val_accuracy": 91.25
+        }
+    ],
+    "cloud_vs_edge": {
+        "edge_model": "TinyBERT-4L-312D",
+        "edge_params_m": 14.350874,
+        "cloud_model": "Qwen2-7B-Instruct",
+        "cloud_params_m": 7000,
+        "param_ratio": 0.2050124857142857,
+        "edge_inference_ms": 7.105186999999802,
+        "edge_gpu_mb": 65.806640625
+    }
+}

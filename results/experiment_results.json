@@ -1,0 +1,70 @@
+{
+    "experiment_info": {
+        "title": "基于云端协同的端侧小模型能力增强方法研究",
+        "design": "2×2因子实验: 训练方式(全参数/LoRA) × 云端协同(无/有)",
+        "task": "文本情感分析 (SST-2)",
+        "cloud_model": "qwen-plus",
+        "edge_model": "huawei-noah/TinyBERT_General_4L_312D",
+        "labeled_size": 200,
+        "total_train_size": 2000,
+        "date": "2026-02-21 14:58:11",
+        "device": "cuda"
+    },
+    "baseline": {
+        "description": "实验①: 全参数微调, 无云端协同",
+        "test_accuracy": 79.35779816513761,
+        "total_params": 14350874,
+        "trainable_params": 14350874,
+        "trainable_ratio": 100.0,
+        "train_data_size": 200,
+        "train_time_sec": 8.820316314697266
+    },
+    "lora_only": {
+        "description": "实验②: LoRA微调, 无云端协同",
+        "test_accuracy": 50.91743119266055,
+        "total_params": 14431372,
+        "trainable_params": 80498,
+        "trainable_ratio": 0.5577986625249491,
+        "train_data_size": 200,
+        "train_time_sec": 11.49883484840393,
+        "lora_config": {
+            "r": 16,
+            "alpha": 32,
+            "target_modules": [
+                "query",
+                "value"
+            ]
+        }
+    },
+    "icl": {
+        "description": "实验③: 全参数微调, 有云端协同(ICL伪标签)",
+        "cloud_icl_accuracy": 96.48241206030151,
+        "test_accuracy": 83.37155963302752,
+        "pseudo_label_count": 1763,
+        "pseudo_label_accuracy": 95.40555870674986,
+        "labeled_count": 200,
+        "total_train_count": 1963,
+        "trainable_ratio": 100.0,
+        "api_calls": 2000,
+        "api_tokens": 321358
+    },
+    "icl_lora": {
+        "description": "实验④: LoRA微调, 有云端协同(ICL伪标签)",
+        "test_accuracy": 83.60091743119266,
+        "total_params": 14431372,
+        "trainable_params": 80498,
+        "trainable_ratio": 0.5577986625249491,
+        "train_data_size": 1963,
+        "labeled_count": 200,
+        "pseudo_count": 1763,
+        "train_time_sec": 45.29072332382202,
+        "lora_config": {
+            "r": 16,
+            "alpha": 32,
+            "target_modules": [
+                "query",
+                "value"
+            ]
+        }
+    }
+}

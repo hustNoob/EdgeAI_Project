@@ -1,0 +1,57 @@
+# ============================================================
+# 基于云端协同的端侧小模型能力增强 - 实验配置
+# 任务: 文本情感分析 (SST-2)
+# 云端: Qwen2-7B-Instruct (阿里云百炼 API)
+# 端侧: TinyBERT-4L (Hugging Face)
+# 方法: ICL (上下文学习) + LoRA (参数高效微调)
+# ============================================================
+
+# 云端大模型配置
+cloud:
+  provider: "dashscope"              # 阿里云百炼
+  model_name: "qwen-plus"           # Qwen2-7B 对应的API模型名
+  api_key: "${DASHSCOPE_API_KEY}"              # 从环境变量读取，见 README
+  max_tokens: 64
+  temperature: 0.0                   # ICL分类用0温度保证确定性
+  icl_num_examples: 4                # few-shot 示例数 (每类2个)
+  batch_delay: 0.5                   # API调用间隔(秒), 避免限流
+
+# 端侧小模型配置
+edge:
+  model_name: "huawei-noah/TinyBERT_General_4L_312D"
+  num_labels: 2                      # 二分类: 正面/负面
+  max_length: 128                    # 最大序列长度
+
+# LoRA 参数高效微调配置
+lora:
+  r: 16                              # LoRA秩 (增大以提升容量)
+  lora_alpha: 32                     # 缩放因子 (通常 = 2*r)
+  lora_dropout: 0.1
+  target_modules: ["query", "value"] # 对attention的Q/V做LoRA
+  task_type: "SEQ_CLS"
+
+# 数据集配置
+data:
+  dataset_name: "sst2"               # SST-2 情感分类
+  train_size: 2000                   # 总训练集样本数
+  labeled_size: 200                  # 端侧标注数据 (模拟边缘设备少量标注)
+  val_size: 400                      # 验证集样本数
+  test_size: 872                     # 测试集 (SST-2 validation split全部)
+  icl_pool_size: 200                 # 用于ICL示例池的样本数
+
+# 训练配置
+training:
+  batch_size: 32
+  num_epochs: 10                     # 基线/ICL训练轮数
+  lora_num_epochs: 10                # LoRA训练轮数 (参数少, 需更多轮)
+  baseline_lr: 5.0e-5               # 全参数微调学习率 (少数据需稍高lr)
+  learning_rate: 5.0e-4              # LoRA学习率 (参数少, 用更大学习率)
+  weight_decay: 0.01
+  warmup_ratio: 0.1
+  seed: 42
+
+# 实验配置
+experiment:
+  device: "auto"                     # auto / cuda / cpu
+  save_dir: "results"
+  log_interval: 50                   # 每N步打印日志
